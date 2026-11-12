@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+#include <math.h>
+#define _CRT_SECURE_NO_WARNINGS
+#define K 10    // Число оценок (диапазон чисел от 1 до K)
+#define N 1000  // Размер массива случайных чисел
+#define R 40    // Максимальное число символов '*' в строке
+
+// Ранее разработанная функция для генерации случайного числа от min до max
+int getRandom(int min, int max) {
+    return min + rand() % (max - min + 1);
+}
+
+int main() {
+    srand(time(NULL)); // Запуск генератора случайных чисел
+
+    // 1. Объявление массива счетчиков из K элементов и заполнение нулями
+    int counter[K] = {0, 0}; 
+    int array[N];
+
+    // 2. Генерация массива N случайных чисел от 1 до K
+    for (int i = 0; i < N; i++) {
+        array[i] = getRandom(1, K);
+    }
+
+    // 3. Подсчет частоты встречаемости значений
+    // (вычитаем 1, чтобы число K попало в ячейку K-1 и не вышло за границы массива)
+    for (int i = 0; i < N; i++) {
+        counter[array[i] - 1]++;
+    }
+
+    // Поиск индекса максимального счетчика (nmax)
+    int nmax = 0;
+    for (int i = 1; i < K; i++) {
+        if (counter[i] > counter[nmax]) {
+            nmax = i;
+        }
+    }
+
+    // 4. Вывод гистограммы по формуле x = counter[i] / counter[nmax] * R
+    for (int i = 0; i < K; i++) {
+        printf("%2d (%3d): ", i + 1, counter[i]);
+
+        // Умножаем до деления (или переводим в double), чтобы избежать обнуления в int
+        int x = (double)counter[i] / counter[nmax] * R;
+
+        for (int j = 0; j < x; j++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
