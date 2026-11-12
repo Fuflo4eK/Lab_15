@@ -1,0 +1,18 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+#include <math.h>
+#define _CRT_SECURE_NO_WARNINGS
+int main() {
+    setlocale(LC_ALL, ".UTF8");
+    int m=1+rand()%10;
+    int k; 
+    printf("Введите любое число: ");
+    scanf("%d", &k);
+    if (k == m){
+        printf("Вы угадали число! \n");
+    }else{
+        printf("К сожалению, вы не угадали число...\n");
+    }
+    return 0;
+}
